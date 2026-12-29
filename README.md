@@ -1,5 +1,7 @@
 # Changing probabilistic serial at a single first-choice profile
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25747105)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 Another proof of a known negative answer to [Alcalde and Peris, JET 218 (2024), 105845, abstract p. 1](https://doi.org/10.1016/j.jet.2024.105845). [Saban and Sethuraman, Algorithm 1 and Theorem 2](https://www.columbia.edu/~js1353/pubs/ds-lex.pdf#page=9) already establish nonuniqueness. For every n ≥ 3 on the full strict unit assignment domain there are independent changes at labelled first-choice vectors with one duplicate, preserving support for weights below one, lexicographic efficiency, envy-freeness and strategy-proofness. A separate argument classifies all three-agent rules without symmetry assumptions. Not a refutation of the SD-envy characterization; no priority claim.

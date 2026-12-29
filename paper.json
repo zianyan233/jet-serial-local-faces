@@ -36,5 +36,7 @@
       "url": "https://doi.org/10.4230/LIPIcs.FSTTCS.2015.543"
     }
   ],
-  "scope": "Another proof of a known negative answer to [Alcalde and Peris, JET 218 (2024), 105845, abstract p. 1](https://doi.org/10.1016/j.jet.2024.105845). [Saban and Sethuraman, Algorithm 1 and Theorem 2](https://www.columbia.edu/~js1353/pubs/ds-lex.pdf#page=9) already establish nonuniqueness. For every n ≥ 3 on the full strict unit assignment domain there are independent changes at labelled first-choice vectors with one duplicate, preserving support for weights below one, lexicographic efficiency, envy-freeness and strategy-proofness. A separate argument classifies all three-agent rules without symmetry assumptions. Not a refutation of the SD-envy characterization; no priority claim."
+  "scope": "Another proof of a known negative answer to [Alcalde and Peris, JET 218 (2024), 105845, abstract p. 1](https://doi.org/10.1016/j.jet.2024.105845). [Saban and Sethuraman, Algorithm 1 and Theorem 2](https://www.columbia.edu/~js1353/pubs/ds-lex.pdf#page=9) already establish nonuniqueness. For every n ≥ 3 on the full strict unit assignment domain there are independent changes at labelled first-choice vectors with one duplicate, preserving support for weights below one, lexicographic efficiency, envy-freeness and strategy-proofness. A separate argument classifies all three-agent rules without symmetry assumptions. Not a refutation of the SD-envy characterization; no priority claim.",
+  "doi": "10.5281/zenodo.25747105",
+  "zenodoDoi": "10.5281/zenodo.25747105"
 }
