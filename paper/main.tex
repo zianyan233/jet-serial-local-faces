@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.9in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Changing probabilistic serial at a single\\first-choice profile}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give another proof of a known negative answer to the uniqueness question in Alcalde and Peris (2024). Saban and Sethuraman (2014) had already established nonuniqueness. With strict rankings and unit supplies, we can change probabilistic serial at just one labelled vector of first choices, keep its support unchanged everywhere, and preserve efficiency, envy-freeness and strategy-proofness under the downward lexicographic comparison of lotteries. The changes admit independent continuous parameters. For three agents we describe all rules satisfying the three axioms, without imposing anonymity or neutrality. This gives a second proof that uses no incentive theorem about probabilistic serial.
+\end{abstract}
+
+\section{The question}
+Alcalde and Peris \cite{AP}, p.~1, last sentence of the abstract, ask:
+\begin{quote}
+Is the Serial rule the unique solution satisfying envy-freeness, efficiency and strategy-proofness on the lexicographic preference domain extension for lotteries?
+\end{quote}
+Their objection concerns the Boston argument in Remark~6 of Bogomolnaia \cite{B}, not her Theorem~2 with stochastic-dominance envy-freeness. The answer to the quoted question is no. Algorithm~1 and Theorem~2 of Saban and Sethuraman \cite{SS} already yield a different rule. We ask how locally a rule can differ and how much freedom there is in the smallest nontrivial market. We make no priority claim.
+
+Each of $n$ agents strictly orders the same $n$ objects of unit supply. At each profile $P$ a rule returns a nonnegative matrix with all row and column sums one. Compare two rows in the agent's order from best to worst: the greater share at the first difference wins. Equality means identical rows. Efficiency excludes any feasible matrix weakly improving every row and strictly improving at least one. Envy-freeness compares each agent's row to every other row using her own order. Strategy-proofness compares her truthful row to her row after any unilateral report, using her true order. All three requirements use the comparison just specified on the full domain.
+
+In probabilistic serial $X$ \cite{BM} agents eat at unit speed, always taking their favorite available object from time zero to one. We use its lexicographic efficiency and strategy-proofness (Schulman and Vazirani \cite{SV}, Theorems~1 and 2, with requirements and supplies one). It is envy-free: until an initial segment of an agent's list is exhausted she eats only from it, so nobody gets more of that segment. This implies the first-difference test.
+
+\section{Independent changes}
+Write $t(P)$ for the labelled vector of first choices. A \emph{collision} here means exactly one object $a$ occurs twice, one $c$ is absent, and every other object occurs once. Call the two agents pointing at $a$ the pair. All others are singletons. Define $B$ there by giving every singleton her entire first choice and each member of the pair half of $a$ and half of $c$. Elsewhere put $B=X$. Choose arbitrary $w_t\in[0,1]$, one per collision vector, with $w_t=0$ elsewhere. Return
+\[
+ M(P)=(1-w_{t(P)})X(P)+w_{t(P)} B(P).
+\]
+
+\begin{theorem}\label{local}
+For every $n\ge3$, every such rule satisfies the three axioms. Distinct weight vectors give distinct rules. If no weight is one, the positive entries at every profile are exactly those of probabilistic serial. One may change the rule on a single first-choice vector, or use a common positive weight below one to obtain an anonymous, neutral example.
+\end{theorem}
+
+\begin{lemma}\label{face}
+If $x$ is efficient and $y$ is feasible with $\supp y\subseteq\supp x$, then $y$ is efficient.
+\end{lemma}
+\begin{proof}
+If $z$ improves on $y$, consider $x+\epsilon(z-y)$. Its line sums are unchanged. On the finitely many entries with $y_{ij}>0$ take $\epsilon>0$ at most the minimum of $x_{ij}/y_{ij}$; on the rest the direction is nonnegative. Thus the matrix is feasible. Every row difference has the original signs and zeros, giving an improvement on $x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+Fix a collision. The first exhaustion is $a$ at time $1/2$. For $1/2\le s<1$ every singleton object has been eaten to extent at least $s$: either it is gone or its initial agent has never stopped eating it. Thus consumption of $c$ is at most
+\[
+ ns-1-(n-2)s=2s-1<1.
+\]
+Both members of the pair eat a positive amount of $c$. Indeed there are finitely many exhaustion events. If either ate a singleton object on the last open time interval, its initial agent would have eaten it for the entire unit of time in addition to that agent's positive consumption. This is impossible. Thus $B$ uses only positive entries of $X$. Lemma~\ref{face} proves efficiency; a positive coefficient of $X$ gives equality of supports.
+
+At $B$ singleton rows give their owners their favorite with certainty. The two other rows agree and beat each singleton row at $a$ for their owners. Two weak first-difference comparisons in the same order can be averaged with common weights: among terms with positive coefficient take the earliest strict difference, if any. All contributions there are nonnegative and at least one is positive. This proves envy-freeness. It also handles reports preserving the first choice: the weights agree and at a collision $B$ does not depend on the tails.
+
+Now let $P'$ be a unilateral report changing agent $i$'s top, and $d$ her true favorite. Write $p=X_{id}(P)$ and $q=X_{id}(P')$. Then $q\le p$ by strategy-proofness of $X$, and $B_{id}(P)\ge p$ by construction.
+\begin{enumerate}
+\item If $w_{t(P')}>0$, then $B_{id}(P')<p$. The entry is zero unless she joins the pair and $d$ is the missing object. In the latter case the original tops were all distinct, so $p=1$ whereas the entry is $1/2$. Also $p>0$ always. Thus the mixed lie loses strictly at $d$.
+\item If only the truthful weight is positive, a truthful singleton with $p<1$ gets a strict increase over $p$. If $p=1$, the lie spends positive time on another object and loses. For a truthful member of the pair, $p=1/2$ and the other $n-1$ first choices are distinct. If the new tops are all distinct then $q=0$. Otherwise the lie joins a different pair. She cannot reach $d$ before time $1/2$, and its remaining original claimant consumes it continuously until exhaustion. Thus $q\le1/4$.
+\item With both weights zero we use strategy-proofness of $X$, including any tie on the first coordinate.
+\end{enumerate}
+No relation between different positive weights is needed.
+
+For each collision vector choose a singleton object $b$. Have both members of the pair rank $b$ second, then $c$; have the owner of $b$ rank $c$ second. Other singletons keep consuming their own objects to time one: after $a$ is gone the three active agents finish $b$ at $2/3$, then finish $c$ at one. The owner of $b$ gets $(1-w_t)2/3+w_t$ of it. This recovers the parameter at that vector. A common weight is invariant under permutations on both sides, as are the two procedures.
+\end{proof}
+
+There are $n(n-1)n!/2$ independent coordinates: choose the repeated and absent objects, then permute a multiset with one duplicate. The support argument does not presume that mixing efficient rules generally preserves efficiency.
+
+\section{All rules for three agents}
+We now derive the negative answer from the axioms alone. In a collision call the singleton $k$ and her object $b$. Let $m$ count the members of the pair ranking $b$ second. Label the objects locally as $a,b,c$ as above.
+
+\begin{theorem}\label{box}
+Without symmetry assumptions the three-agent rules satisfying the axioms are exactly the following.
+\begin{enumerate}
+\item For distinct first choices assign each first choice with certainty.
+\item For identical first choices give each agent one third of the common object. If all second choices agree, divide the other objects equally. Otherwise give the lone dissenter her remaining two thirds in her second choice, and split the remaining supply equally between the two identical agents.
+\item For each labelled collision vector, each member of the pair gets half of $a$ and fills the other half with $b,c$. Give no $b$ to a member ranking $c$ second. When $m=1$ give the unique requester $i$ of $b$ in the pair an amount $x_i$ of it; when $m=2$ give each an amount $y$. The singleton receives all remaining supply. The two $x_i$ and the one $y$ per vector are independent, with
+\[
+ 0\le x_i<1/2,\qquad 0\le y<1/3.
+\]
+They do not depend on the singleton's second choice.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For necessity, distinct tops can simultaneously be given in full. Agents with the same first choice must receive equal amounts of it by envy-freeness, and identical orders force identical rows. With a common top and split second choices, the dissenter must get her entire residual share of her second choice: otherwise she could exchange some of the other object with a majority agent, improving both.
+
+In a collision the singleton cannot hold any $a$: if she did, someone in the pair would have some $b$ and a mutually beneficial swap would be possible. Hence the pair splits $a$. If a member ranking $c$ second held some $b$, either the singleton or a member ranking $b$ second would have some $c$ to trade. Indeed all members ranking $c$ second together have at most one unit of residual demand and would hold strictly less than one unit of $c$. This gives the specified form. The singleton's $b$ share cannot depend on her second choice, by strategy-proofness in both directions. This fixes the parameters across those reports because identical agents have identical rows. With order $b,a,c$ she must get strictly more $b$ than either member of the pair, since at equality she would envy their share of $a$. This gives exactly the stated bounds.
+
+For sufficiency, feasibility follows from the formulas. With a common first choice each agent receives at least as much of her second choice as anyone else: the majority members each get $1/2$ of theirs in the split case. In a collision the singleton has strictly most $b$; the pair compare equal amounts of $a$, and each has at least as much of her own second choice as the other. Neither envies the singleton. Distinct tops are immediate.
+
+For efficiency, in both the unanimous and collision cases the entire supply of $a$ is allocated to agents ranking it first. A weak improvement must hold those entries fixed, hence the full column. On the remaining two objects a strict gain without losses requires an exchange between opposite rankings: someone getting more of her preferred remaining object needs a donor of it who prefers the other one. No such pair holds positive amounts to exchange, by the formulas.
+
+For incentives, first change only the tail. At unanimity, with both other agents favoring the same second choice, a truthful agent agreeing with them gets $1/3$ of that object rather than zero by dissenting; a truthful dissenter gets $2/3$ rather than $1/3$. If the others split, reporting the true second choice gets $1/2$ rather than $1/6$. In a collision the singleton's row is fixed; a member of the pair who wants $c$ gets her entire residual half of it, and one who wants $b$ could only reduce her $b$ share to zero by reporting $c$ second.
+
+It remains to change the top. With distinct tops the truthful row is best possible. At unanimity the deviator becomes a singleton with zero of her true favorite. A member of the pair in a collision either creates distinct tops or joins a new pair whose singleton object is her old favorite. In either case she gets strictly less than $1/2$ of that favorite.
+
+Finally suppose the singleton changes her top from $b$. If she reports $a$, there is unanimity and her maximum $b$ share for $m=0,1,2$ is respectively $2/3,1/2,1/3$ by the unanimous rule. All are strictly below her truthful amounts $1,1-x_i,1-2y$, respectively. If she reports $c$, she becomes the singleton of a different collision with $2-m$ requesters of $c$ in the pair. Her $b$ share is then less than $2/3$, less than $1/2$, or zero, respectively. This proves every incentive constraint without linking parameters across vectors.
+\end{proof}
+
+There are $18$ labelled collision vectors and $54$ independent real parameters. Anonymity and neutrality reduce them to a common $x$ and a common $y$. Probabilistic serial gives $(1/4,1/6)$: after time $1/2$ the remaining half of $b$ is shared with one or two entrants. For instance $(1/4,1/12)$ changes only the two-entrant share. It is not on the segment from $(1/4,1/6)$ to $(0,0)$. For $n=1,2$ distinct or unanimous tops exhaust the possibilities and the first two axioms already fix the rule.
+
+\section{Comparison and checks}
+Saban and Sethuraman \cite{SS} first divide every sufficiently demanded top object and give a common initial amount on the others. They invoke synchronized greedy on a residual problem with a supply bound and handle incentives using adjacent swaps. In the square unit model their first step exhausts every requested object. At a single collision their outcome therefore agrees with our endpoint $B$. We do not count that endpoint itself as a new algorithm.
+
+Theorem~\ref{local} instead transfers feasible improvement directions and checks deviations between different first-choice vectors, allowing the coefficient to change. A fixed lottery over their rule and serial does not do this. For $n\ge4$ put three agents on $a$, all with $b$ second, and one on $b$; the other $n-4$ have distinct other tops. Let the four turn to the two unused objects in the same order after $a,b$ are gone. Our rule leaves the $b$ owner's share at $1/2$ (exhaustion time $1/3+(2/3)/4$), whereas their rule gives her one. So any fixed mixture matching us here puts zero weight on their rule. Theorem~\ref{box} uses neither the residual algorithm nor a mixture theorem. Its independent intervals permit departures from serial not obtained by changing the weight in Theorem~\ref{local}.
+
+The Boston procedure criticized in \cite{AP} is not used recursively. Our rules need not be envy-free for stochastic dominance: at the collision witness with positive weight a pair member gets $1/2+(1-w_t)/6$ of her top two together, less than the singleton's share of $b$. This does not contradict the stronger characterization in \cite{B}. We assume strict rankings. If the domain also allows balanced supplies of at least one per object with unit demands, use unmodified synchronized greedy on every non-unit supply vector by \cite{SV}; reports cannot change supplies.
+
+\paragraph{Verification boundary.}
+The portable Lean module proves the real-matrix support lemma, feasibility of mixtures, the lexicographic mixture comparison and a conditional rule theorem \texttt{glue}. The latter takes baseline axioms, endpoint feasibility, envy-freeness and support, same-top comparisons and explicit top-coordinate bounds as hypotheses. It derives all three axioms, not the validity of those hypotheses for the eating process. Separate checks cover the consumption inequality and scalar separation. The timing arguments, verification of the hypotheses, injectivity of the construction and three-agent classification are paper proofs.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{AP} J. Alcalde and J. E. Peris (2024).
+Corrigendum to \emph{Random assignment: Redefining the serial rule} [J. Econ. Theory 158 (2015) 308--318].
+\emph{Journal of Economic Theory} 218, 105845.
+\href{https://doi.org/10.1016/j.jet.2024.105845}{Publisher}; \href{https://personal.ua.es/jose.alcalde/cor.html}{author abstract}.
+\bibitem{B} A. Bogomolnaia (2015). Random assignment: Redefining the serial rule.
+\emph{Journal of Economic Theory} 158, 308--318.
+\href{https://doi.org/10.1016/j.jet.2015.04.008}{Publisher}.
+\bibitem{BM} A. Bogomolnaia and H. Moulin (2001). A new solution to the random assignment problem.
+\emph{Journal of Economic Theory} 100, 295--328.
+\bibitem{SS} D. Saban and J. Sethuraman (2014). A note on object allocation under lexicographic preferences.
+\emph{Journal of Mathematical Economics} 50, 283--289.
+\href{https://doi.org/10.1016/j.jmateco.2013.12.002}{Publisher};
+\href{https://www.columbia.edu/~js1353/pubs/ds-lex.pdf\#page=9}{author version, Algorithm 1 and Theorem 2}.
+\bibitem{SV} L. J. Schulman and V. V. Vazirani (2015). Allocation of divisible goods under lexicographic preferences.
+\emph{FSTTCS}, LIPIcs 45, 543--559.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2015.543}{Theorems 1 and 2}.
+\end{thebibliography}
+\end{document}
+

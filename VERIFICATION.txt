@@ -1,0 +1,13 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'SerialFaces.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFaces.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFaces.lexMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFaces.moveGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFaces.supportTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFaces.crossTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFaces.lastBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFaces.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+local 216 profiles; 3240 nonidentity deviations; PASS
+box 216 profiles; 3240 nonidentity deviations; PASS
+exit=0
